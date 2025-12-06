@@ -4,7 +4,7 @@ from __future__ import print_function
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, func, Text, Table
 from sqlalchemy.orm import backref, relationship
-from pynamodb.models import Model
+from silvaengine_dynamodb_base.models import BaseModel
 from pynamodb.attributes import (
     ListAttribute,
     MapAttribute,
@@ -16,30 +16,6 @@ from pynamodb.attributes import (
 import os, pendulum
 
 __author__ = "bl"
-
-
-Base = declarative_base()
-
-
-class BaseModel(Model):
-    class Meta:
-        billing_mode = "PAY_PER_REQUEST"
-        region = os.getenv("REGIONNAME")
-        aws_access_key_id = os.getenv("aws_access_key_id")
-        aws_secret_access_key = os.getenv("aws_secret_access_key")
-
-        if region is None or aws_access_key_id is None or aws_secret_access_key is None:
-            from dotenv import load_dotenv
-
-            if load_dotenv():
-                if region is None:
-                    region = os.getenv("region_name")
-
-                if aws_access_key_id is None:
-                    aws_access_key_id = os.getenv("aws_access_key_id")
-
-                if aws_secret_access_key is None:
-                    aws_secret_access_key = os.getenv("aws_secret_access_key")
 
 
 class TraitModel(BaseModel):
@@ -63,6 +39,7 @@ class RelationshipModel(TraitModel):
     group_id = UnicodeAttribute(null=True)
     status = BooleanAttribute(default=True)
 
+Base = declarative_base()
 
 class TeamModel(Base):
     __tablename__ = "teams"
