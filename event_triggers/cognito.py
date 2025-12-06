@@ -187,6 +187,7 @@ class Cognito(object):
 
                 # session.close()
             # Return to Amazon Cognito
+            self.logger.info(f"Event: {event}")
             return event
         except Exception as e:
             raise e
