@@ -1,7 +1,9 @@
 #!/usr/bin/python
 # -*- coding: utf-8 -*-
 from __future__ import print_function
+
 from silvaengine_utility import Utility
+
 from .enumerations import SwitchStatus
 
 __author__ = "bl"
@@ -28,7 +30,7 @@ class Permission(object):
                 elif str(owner_id).strip() != context.get("seller_id"):
                     raise Exception("Access exceeded", 403)
                 elif teams:
-                    teams = dict(**Utility.json_loads(str(teams).strip()))
+                    teams = dict(**Serializer.json_loads(str(teams).strip()))
 
                     if teams.get(context.get("team_id")) is None:
                         raise Exception("Access exceeded", 403)
